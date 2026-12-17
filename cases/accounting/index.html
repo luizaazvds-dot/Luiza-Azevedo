@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Case Study · ClickUp Workflow Cleanup for an Accounting Firm · Luiza Azevedo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* All styles are scoped to #la-case so the block can be dropped into an existing site.
+   Swap the brand colors below for the exact values of your brand kit. */
+#la-case{
+  --milk:#FAF6EF; --porcelain:#DCE6EF; --blue:#5B7C9C; --terracotta:#C0694A;
+  --bordo:#6D2335; --espresso:#3A2A22; --honey:#D9A445; --line:#E7DED2; --muted:#7A6A60;
+  --white:#FFFFFF;
+  font-family:'Inter',system-ui,sans-serif; color:var(--espresso); background:var(--milk);
+  line-height:1.6; font-size:16px;
+}
+#la-case *{box-sizing:border-box;margin:0;padding:0}
+#la-case h1,#la-case h2,#la-case h3{font-family:'Fraunces',Georgia,serif;font-weight:600;line-height:1.2}
+#la-case .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+#la-case section{padding:72px 0;border-bottom:1px solid var(--line)}
+#la-case .eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--terracotta);font-weight:600;margin-bottom:12px}
+#la-case h2{font-size:32px;margin-bottom:16px}
+#la-case .lead{font-size:18px;color:var(--muted);max-width:720px}
+#la-case button{font:inherit;cursor:pointer}
+
+/* Hero */
+#la-case .hero{padding:96px 0 64px;background:linear-gradient(180deg,var(--porcelain) 0%,var(--milk) 100%)}
+#la-case .hero h1{font-size:clamp(34px,5vw,54px);max-width:820px;margin-bottom:20px}
+#la-case .tags{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0 40px}
+#la-case .tag{background:var(--white);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:13px}
+#la-case .note{font-size:13px;color:var(--muted);font-style:italic}
+#la-case .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px 40px;border-top:1px solid var(--line);padding-top:20px}
+#la-case .fact{padding:0}
+#la-case .fact b{display:block;font-family:'Fraunces',serif;font-size:30px;color:var(--bordo)}
+#la-case .fact span{font-size:14px;color:var(--muted)}
+#la-case .fact small{display:block;font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--terracotta);margin-bottom:6px}
+#la-case .fact p{font-size:16px;line-height:1.45;color:var(--espresso)}
+
+/* Before / after */
+#la-case .toggle{display:inline-flex;background:var(--white);border:1px solid var(--line);border-radius:999px;padding:4px;margin:28px 0}
+#la-case .toggle button{border:0;background:none;padding:10px 22px;border-radius:999px;color:var(--muted);font-weight:500}
+#la-case .toggle button.on{background:var(--espresso);color:var(--milk)}
+#la-case .ba-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+#la-case .ba-card{background:var(--white);border-radius:10px;padding:10px 14px;border:1px solid var(--line);border-left:4px solid var(--terracotta);transition:border-color .3s}
+#la-case .ba-card h3{font-family:'Inter',sans-serif;font-size:13px;font-weight:600;margin-bottom:2px}
+#la-case .ba-card p{font-size:13.5px;line-height:1.45;color:var(--muted)}
+#la-case .after-mode .ba-card{border-left-color:var(--blue)}
+#la-case .keylist{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:26px 28px;margin-bottom:22px}
+#la-case .keylist h3{font-size:22px;margin-bottom:14px}
+#la-case .keylist ul{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:10px 28px}
+#la-case .keylist li{position:relative;padding-left:26px;font-size:15px}
+#la-case .keylist li::before{content:"";position:absolute;left:0;top:8px;width:10px;height:10px;border-radius:3px;background:var(--terracotta)}
+#la-case .after-mode .keylist li::before{background:var(--blue)}
+#la-case #la-ba-grid{margin-top:32px}
+#la-case .ba-cols{display:grid;grid-template-columns:1fr 1fr;gap:8px 20px;align-items:stretch}
+#la-case .ba-head{font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;padding:8px 14px;border-radius:8px;color:var(--white);background:var(--terracotta)}
+#la-case .ba-head.after{background:var(--blue)}
+#la-case .ba-cols .keylist{margin-bottom:0}
+#la-case .ba-cols .keylist ul{grid-template-columns:1fr}
+#la-case .ba-cols .keylist.after li::before{background:var(--blue)}
+#la-case .ba-cols .ba-card.after{border-left-color:var(--blue)}
+#la-case .ba-cols .ba-sub{margin:18px 0 0}
+#la-case .ba-sub{font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:6px 0 12px;font-weight:600}
+#la-case .tv{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:36px}
+#la-case .tpl-tabs{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 16px}
+#la-case .tpl-tabs button{border:1px solid var(--line);background:var(--milk);border-radius:8px;padding:6px 12px;font-size:13px;color:var(--espresso)}
+#la-case .tpl-tabs button.on{background:var(--blue);color:var(--white);border-color:var(--blue)}
+#la-case .sub{display:flex;gap:12px;align-items:center;padding:9px 0;border-top:1px solid var(--line);font-size:14px}
+#la-case .sub i{font-style:normal;width:22px;height:22px;border-radius:50%;border:2px solid var(--porcelain);display:grid;place-items:center;font-size:11px;color:var(--blue);font-weight:600;flex-shrink:0}
+#la-case .tpl-meta{font-size:13px;color:var(--muted);margin-top:12px}
+#la-case .view{display:grid;grid-template-columns:120px 1fr;gap:12px;padding:10px 0;border-top:1px solid var(--line);font-size:14px}
+#la-case .view b{font-weight:600}
+#la-case .view span{color:var(--muted)}
+#la-case .vtype{display:inline-block;font-size:11px;background:var(--porcelain);color:var(--blue);border-radius:5px;padding:1px 7px;font-weight:600;margin-left:6px}
+#la-case .sub-h{font-size:22px;margin:36px 0 6px}
+#la-case .sub-p{color:var(--muted);max-width:760px;font-size:16px}
+#la-case .shot-grid{display:grid;gap:16px;margin-top:20px}
+#la-case .shot-grid.two{grid-template-columns:1fr 1fr}
+#la-case .shot-grid.three{grid-template-columns:1fr 1fr 1fr}
+#la-case .dash-shot{margin-top:12px;cursor:zoom-in}
+#la-case .form-note{margin-top:14px;padding:14px 16px;background:#F5E3D9;border-radius:10px;font-size:14px}
+#la-case .form-note b{color:var(--bordo)}
+
+/* Structure explorer */
+#la-case .explorer{display:grid;grid-template-columns:300px 1fr;gap:24px;margin-top:36px}
+#la-case .spaces{display:flex;flex-direction:column;gap:6px}
+#la-case .space-btn{display:flex;align-items:center;gap:12px;text-align:left;border:1px solid var(--line);background:var(--white);border-radius:12px;padding:12px 14px;color:var(--espresso);transition:all .2s}
+#la-case .space-btn:hover{border-color:var(--blue)}
+#la-case .space-btn.on{background:var(--espresso);color:var(--milk);border-color:var(--espresso)}
+#la-case .space-btn i{font-style:normal;width:30px;height:30px;border-radius:8px;display:grid;place-items:center;font-size:12px;font-weight:600;background:var(--porcelain);color:var(--blue);flex-shrink:0}
+#la-case .space-btn.on i{background:var(--honey);color:var(--espresso)}
+#la-case .panel{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:28px}
+#la-case .panel h3{font-size:24px;margin-bottom:6px}
+#la-case .panel .purpose{color:var(--muted);margin-bottom:22px}
+#la-case .folder{margin-bottom:16px}
+#la-case .folder-name{font-weight:600;font-size:14px;display:flex;gap:8px;align-items:center}
+#la-case .folder-name::before{content:"";width:14px;height:11px;border-radius:2px;background:var(--honey)}
+#la-case .list{margin:6px 0 0 22px;font-size:14px;color:var(--muted);display:flex;gap:8px;align-items:center}
+#la-case .list::before{content:"≡";color:var(--blue);font-weight:700}
+#la-case .badge{display:inline-block;font-size:11px;background:var(--bordo);color:var(--milk);border-radius:6px;padding:2px 8px;margin-left:8px;vertical-align:middle}
+#la-case .principles{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-top:40px}
+#la-case .principle{padding:18px 0;border-top:2px solid var(--espresso)}
+#la-case .principle b{display:block;margin-bottom:4px}
+#la-case .principle span{font-size:14px;color:var(--muted)}
+#la-case code{font-size:13px;background:var(--porcelain);padding:2px 6px;border-radius:5px}
+
+/* Status flow */
+#la-case .flow{display:flex;flex-wrap:wrap;gap:10px;margin:32px 0 18px}
+#la-case .status{border:0;border-radius:10px;padding:12px 16px;font-size:13px;font-weight:600;letter-spacing:.04em;color:var(--white);position:relative;transition:transform .2s}
+#la-case .status:hover,#la-case .status.on{transform:translateY(-3px)}
+#la-case .status.on{box-shadow:0 0 0 3px var(--milk),0 0 0 5px var(--espresso)}
+#la-case .status-desc{background:var(--white);border:1px solid var(--line);border-radius:12px;padding:18px 20px;min-height:84px}
+#la-case .status-desc b{display:block}
+#la-case .status-desc span{color:var(--muted);font-size:15px}
+#la-case .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+#la-case .chip{font-size:13px;padding:4px 10px;border-radius:6px;background:var(--porcelain);text-decoration:line-through;color:var(--muted)}
+
+/* Automations */
+#la-case .autos{display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:14px;margin-top:32px}
+#la-case .auto{background:var(--white);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+#la-case .auto summary{list-style:none;cursor:pointer;padding:18px 20px;display:flex;flex-direction:column;gap:8px}
+#la-case .auto summary::-webkit-details-marker{display:none}
+#la-case .when,#la-case .then{font-size:14px;display:flex;gap:10px;align-items:flex-start}
+#la-case .when em,#la-case .then em{font-style:normal;font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:2px 8px;border-radius:5px;flex-shrink:0;margin-top:2px}
+#la-case .when em{background:var(--porcelain);color:var(--blue)}
+#la-case .then em{background:#F5E3D9;color:var(--terracotta)}
+#la-case .auto .space-tag{font-size:12px;color:var(--muted)}
+#la-case .auto .why{padding:0 20px 18px;font-size:14px;color:var(--muted);border-top:1px dashed var(--line);padding-top:14px}
+#la-case .auto summary .more{font-size:12px;color:var(--blue);font-weight:500}
+#la-case .auto .more .less{display:none}
+#la-case .auto[open] .more .plus{display:none}
+#la-case .auto[open] .more .less{display:inline}
+
+/* Dashboards */
+#la-case .dash-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:32px 0 20px}
+#la-case .dash-tabs button{border:1px solid var(--line);background:var(--white);border-radius:10px;padding:10px 16px;font-size:14px;color:var(--espresso)}
+#la-case .dash-tabs button.on{background:var(--bordo);color:var(--milk);border-color:var(--bordo)}
+#la-case .dash{display:none}
+#la-case .dash.on{display:block}
+#la-case .dash-intro{color:var(--muted);margin-bottom:18px;max-width:720px}
+#la-case .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:12px}
+#la-case .kpi{background:var(--white);border:1px solid var(--line);border-radius:12px;padding:16px}
+#la-case .kpi span{font-size:13px;color:var(--muted)}
+#la-case .kpi b{display:block;font-family:'Fraunces',serif;font-size:34px}
+#la-case .charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px}
+#la-case .chart{background:var(--white);border:1px solid var(--line);border-radius:12px;padding:18px}
+#la-case .chart h4{font-size:14px;font-weight:600;margin-bottom:14px}
+#la-case .bar-row{display:grid;grid-template-columns:130px 1fr 34px;gap:10px;align-items:center;font-size:13px;margin-bottom:8px}
+#la-case .bar-track{height:12px;background:var(--milk);border-radius:6px;overflow:hidden}
+#la-case .bar-fill{height:100%;width:0;border-radius:6px;transition:width .9s cubic-bezier(.2,.8,.2,1)}
+#la-case .bar-row b{text-align:right;font-weight:600}
+#la-case .stack{display:flex;height:22px;border-radius:6px;overflow:hidden;margin-bottom:12px}
+#la-case .stack div{transition:flex .9s}
+#la-case .legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--muted)}
+#la-case .legend i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:5px}
+#la-case .data-note{font-size:12px;color:var(--muted);margin-top:14px}
+
+/* Gallery */
+#la-case .gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;margin-top:32px}
+#la-case figure{background:var(--white);border:1px solid var(--line);border-radius:14px;overflow:hidden;cursor:zoom-in}
+#la-case figure img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top left;background:var(--porcelain)}
+#la-case figure .ph{aspect-ratio:16/10;display:grid;place-items:center;text-align:center;padding:20px;background:repeating-linear-gradient(45deg,var(--porcelain),var(--porcelain) 10px,#E5ECF2 10px,#E5ECF2 20px);font-size:13px;color:var(--blue)}
+#la-case figcaption{padding:12px 16px;font-size:14px}
+#la-case #la-gallery{counter-reset:shot}
+#la-case #la-gallery figcaption::before{counter-increment:shot;content:counter(shot,decimal-leading-zero);display:block;font-size:11px;font-weight:600;letter-spacing:.1em;color:var(--terracotta)}
+#la-case .lb-nav{position:absolute;top:50%;transform:translateY(-50%);border:0;background:rgba(250,246,239,.9);color:var(--espresso);width:44px;height:44px;border-radius:50%;font-size:22px;line-height:1}
+#la-case .lb-prev{left:16px}#la-case .lb-next{right:16px}
+#la-case .lb-cap{position:absolute;bottom:18px;left:0;right:0;text-align:center;color:var(--milk);font-size:14px}
+#la-case figcaption small{display:block;color:var(--muted);font-size:12px}
+#la-case .lightbox{position:fixed;inset:0;background:rgba(40,28,22,.88);display:none;place-items:center;z-index:9999;padding:32px;cursor:zoom-out}
+#la-case .lightbox.on{display:grid}
+#la-case .lightbox img{max-width:100%;max-height:90vh;border-radius:10px}
+
+/* Rollout */
+#la-case .timeline{margin-top:32px;position:relative}
+#la-case .phase{display:grid;grid-template-columns:140px 1fr;gap:24px;padding:18px 0;border-top:1px solid var(--line)}
+#la-case .phase .dur{font-size:13px;color:var(--terracotta);font-weight:600}
+#la-case .phase b{display:block}
+#la-case .phase span{color:var(--muted);font-size:15px}
+#la-case .outcomes{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:32px}
+#la-case .outcome{background:var(--espresso);color:var(--milk);border-radius:14px;padding:22px}
+#la-case .outcome b{display:block;font-family:'Fraunces',serif;font-size:20px;margin-bottom:6px;color:var(--honey)}
+#la-case .outcome span{font-size:14px;opacity:.85}
+#la-case .cta{text-align:center;padding:80px 0;border:0}
+#la-case .cta a{display:inline-block;margin-top:24px;background:var(--terracotta);color:var(--white);text-decoration:none;padding:14px 28px;border-radius:999px;font-weight:600}
+
+@media (max-width:760px){
+  #la-case .shot-grid.two,#la-case .shot-grid.three{grid-template-columns:1fr}
+  #la-case .ba-cols{grid-template-columns:1fr}
+  #la-case .ba-cols .ba-head.after,#la-case .ba-cols .keylist.after,#la-case .ba-cols .ba-sub.after{margin-top:8px}
+  #la-case .explorer,#la-case .tv{grid-template-columns:1fr}
+  #la-case .phase{grid-template-columns:1fr;gap:4px}
+  #la-case .bar-row{grid-template-columns:100px 1fr 30px}
+  #la-case section{padding:56px 0}
+}
+@media (prefers-reduced-motion:reduce){#la-case *{transition:none!important}}
+</style>
+</head>
+<body style="margin:0">
+<div id="la-case">
+
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Case Study · Workflow Cleanup &amp; Optimization</p>
+    <h1>Cleaning up and standardizing ClickUp for an accounting firm</h1>
+    <p class="lead">Meridian Accounting already used ClickUp, but tasks were organized differently by each team and most recurring work was set up by hand. I reorganized the Workspace around processes and periods, created reusable templates, and added automations and dashboards to make the monthly routine easier to follow.</p>
+    <div class="tags">
+      <span class="tag">ClickUp Business</span><span class="tag">Workspace restructure</span><span class="tag">Recurring work</span><span class="tag">Automations</span><span class="tag">Task templates</span><span class="tag">Dashboards</span>
+    </div>
+    <div class="facts">
+      <div class="fact"><small>Project</small><p>Workflow Cleanup &amp; Optimization</p></div>
+      <div class="fact"><small>Industry</small><p>Accounting &amp; Professional Services</p></div>
+      <div class="fact"><small>Scope</small><p>Workflow restructuring, Custom Fields, task templates and automations</p></div>
+    </div>
+    <p class="note" style="margin-top:24px">Demonstration project: Meridian Accounting is a fictional firm, built in a live ClickUp Workspace with sample data.</p>
+  </div>
+</section>
+
+<!-- BEFORE / AFTER -->
+<section id="la-ba">
+  <div class="wrap">
+    <p class="eyebrow">The challenge</p>
+    <h2>A Workspace that needed structure</h2>
+    <p class="lead">The firm's processes are highly repetitive, but the Workspace did not reflect that. Here is the starting point next to the result.</p>
+    <div id="la-ba-grid"></div>
+  </div>
+</section>
+
+<!-- STRUCTURE -->
+<section>
+  <div class="wrap">
+    <p class="eyebrow">The new structure</p>
+    <h2>Organized by process and period, not by client</h2>
+    <p class="lead">A folder per client repeats the same lists for every client and makes it hard to see work by deadline or by person. Instead, each task is one deliverable, for one client, in one period. Click a Space to explore it.</p>
+    <div class="explorer">
+      <div class="spaces" id="la-spaces"></div>
+      <div class="panel" id="la-panel" aria-live="polite"></div>
+    </div>
+    <figure class="la-shot" style="margin-top:28px"><img src="shot-01.webp" alt="Workspace sidebar with the eight Spaces"><figcaption>Workspace structure<small>Eight Spaces organized by process</small></figcaption></figure>
+  </div>
+</section>
+
+
+<!-- TEMPLATES & VIEWS -->
+<section>
+  <div class="wrap">
+    <p class="eyebrow">Templates and views</p>
+    <h2>Recurring work, set up once</h2>
+    <p class="lead">Each recurring process has a task template that breaks the work into clear subtasks. The tasks repeat every month, so nobody has to recreate them by hand. Views on the routine lists show the same work from different angles.</p>
+    <h3 class="sub-h">Task templates</h3>
+    <p class="sub-p">Every recurring process (Monthly Close, Tax Calculation, Payroll and others) has its own task template. Each new task already comes with a standard description, instructions for the Custom Fields and the same step-by-step subtasks, so the work is done the same way for every client, every month.</p>
+    <div class="shot-grid two">
+      <figure class="la-shot"><img src="shot-02.webp" alt="Task template description in a Monthly Close task"><figcaption>Task template: description<small>Standard instructions added automatically to every task</small></figcaption></figure>
+      <figure class="la-shot"><img src="shot-03.webp" alt="Task template subtasks in a Monthly Close task"><figcaption>Task template: subtasks<small>The same step-by-step checklist for every client</small></figcaption></figure>
+    </div>
+    <h3 class="sub-h">Views</h3>
+    <p class="sub-p">The routine lists have views for different needs: a List grouped by status for day-to-day work, a Board to see work moving between stages, and a Calendar to follow due dates across the month.</p>
+    <div class="shot-grid three">
+      <figure class="la-shot"><img src="shot-04.webp" alt="Monthly Close list view grouped by status"><figcaption>List view<small>Monthly Close – 2026 grouped by status</small></figcaption></figure>
+      <figure class="la-shot"><img src="shot-05.webp" alt="Monthly Close board view"><figcaption>Board view<small>Work moving between statuses</small></figcaption></figure>
+      <figure class="la-shot"><img src="shot-06.webp" alt="Monthly Close calendar view"><figcaption>Calendar view<small>Due dates across the month</small></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- AUTOMATIONS -->
+<section>
+  <div class="wrap">
+    <p class="eyebrow">Automations</p>
+    <h2>Automations for the routine follow-ups</h2>
+    <p class="lead">Simple rules that take care of reminders and priority changes. Click a card to see why it matters.</p>
+    <div class="autos" id="la-autos"></div>
+  </div>
+</section>
+
+<!-- DASHBOARDS -->
+<section>
+  <div class="wrap">
+    <p class="eyebrow">Dashboards</p>
+    <h2>Progress that is easy to follow</h2>
+    <p class="lead">Two dashboards give the team a quick view of open and overdue work.</p>
+    <div class="dash-tabs" id="la-dash-tabs"></div>
+    <div id="la-dashes"></div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section>
+  <div class="wrap">
+    <p class="eyebrow">Inside the Workspace</p>
+    <h2>Screens from the live build</h2>
+    <p class="lead">All screens from the live build. Click an image to enlarge it, then use the arrows to move through the sequence.</p>
+    <!-- Replace each src with your screenshot file. Until then, a placeholder is shown. -->
+    <div class="gallery" id="la-gallery">
+      <figure><img src="shot-01.webp" alt="Workspace sidebar with the eight Spaces"><figcaption>Workspace structure<small>Eight Spaces organized by process</small></figcaption></figure>
+      <figure><img src="shot-07.webp" alt="02 Accounting Space list view"><figcaption>02 Accounting Space<small>Monthly work grouped by status</small></figcaption></figure>
+      <figure><img src="shot-04.webp" alt="Monthly Close list view grouped by status"><figcaption>Monthly Close – 2026<small>List view with client, period and due date</small></figcaption></figure>
+      <figure><img src="shot-05.webp" alt="Monthly Close board view"><figcaption>Board view<small>Work moving between statuses</small></figcaption></figure>
+      <figure><img src="shot-06.webp" alt="Monthly Close calendar view"><figcaption>Calendar view<small>Due dates across the month</small></figcaption></figure>
+      <figure><img src="shot-02.webp" alt="Task template description in a Monthly Close task"><figcaption>Task template: description<small>Standard instructions in every task</small></figcaption></figure>
+      <figure><img src="shot-03.webp" alt="Task template subtasks in a Monthly Close task"><figcaption>Task template: subtasks<small>Standard subtasks for every client</small></figcaption></figure>
+      <figure><img src="shot-08.webp" alt="Firm Overview dashboard in ClickUp"><figcaption>Firm Overview dashboard<small>Open and overdue work by area and person</small></figcaption></figure>
+      <figure><img src="shot-09.webp" alt="Monthly Routine dashboard in ClickUp"><figcaption>Monthly Routine dashboard<small>Recurring work, client documents and workload</small></figcaption></figure>
+    </div>
+  </div>
+  <div class="lightbox" id="la-lightbox"><button class="lb-nav lb-prev" aria-label="Previous">‹</button><img alt=""><button class="lb-nav lb-next" aria-label="Next">›</button><p class="lb-cap"></p></div>
+</section>
+
+
+<section class="cta">
+  <div class="wrap">
+    <h2>Does your ClickUp need a cleanup?</h2>
+    <p class="lead" style="margin:0 auto">I help teams turn a cluttered Workspace into a clear, scalable operating system.</p>
+    <a href="#contact">Let's talk</a>
+  </div>
+</section>
+
+</div>
+
+<script>
+(function(){
+  const root=document.getElementById('la-case');
+  const $=s=>root.querySelector(s);
+
+  /* ---------- Before / After ---------- */
+  const lists={
+    before:{title:'The Challenges',items:['Lack of a standardized structure for client-related tasks.','Inconsistent organization of activities and priorities.','Difficulty managing recurring processes.','Lack of standardized task templates.','Underuse of ClickUp templates and automations.','Excessive manual work and repetitive task creation.','Need to optimize the existing ClickUp workspace.']},
+    after:{title:'Key Improvements',items:['More organized and standardized tasks.','Custom Fields aligned with operational needs.','Automated recurring activities.','More consistent client onboarding.','Reusable, customized task templates.','Reduced manual work and repetitive setup.']}
+  };
+  const ba=[
+    {t:'Structure',b:'Spaces and lists created as needed, named after people or topics.',a:'8 Spaces, one per business area, numbered in the order the work flows.'},
+    {t:'Client tasks',b:'Client work split across separate lists, so it was hard to see everything due in a month.',a:'Lists by process and year. Each task is one client, one deliverable, one period.'},
+    {t:'Statuses',b:'Different status names for the same step, depending on the team.',a:'One shared set of six statuses across all production lists.'},
+    {t:'Recurring work',b:'Monthly tasks recreated by hand, with subtasks added each time.',a:'Templates with standard subtasks, repeating every month.'},
+    {t:'Client requests',b:'Requests and documents arrived by email and chat, outside ClickUp.',a:'Request forms create tasks directly in the Client Success Space.'},
+    {t:'Follow-up',b:'No dashboards; pending items were tracked from memory.',a:'Dashboards for the firm overview and the monthly routine.'}
+  ];
+  const grid=$('#la-ba-grid');
+  const kl=(L,cls)=>`<div class="keylist ${cls}"><h3>${L.title}</h3><ul>${L.items.map(x=>`<li>${x}</li>`).join('')}</ul></div>`;
+  grid.innerHTML=`<div class="ba-cols">
+    <div class="ba-head">Before</div><div class="ba-head after">After</div>
+    ${kl(lists.before,'')}${kl(lists.after,'after')}
+    <p class="ba-sub">What it looked like</p><p class="ba-sub after">What changed</p>
+    ${ba.map(x=>`<div class="ba-card"><h3>${x.t}</h3><p>${x.b}</p></div><div class="ba-card after"><h3>${x.t}</h3><p>${x.a}</p></div>`).join('')}
+  </div>`;
+
+  /* ---------- Structure explorer ---------- */
+  const spaces=[
+    {n:'00',name:'Firm Management',p:'Central hub for firm-wide information: the Client Master (one task per client), internal requests, training and the SOP library.',f:[['Client Records',['Client Master']],['Internal Processes',['Internal Requests','Training']]]},
+    {n:'01',name:'Sales and Onboarding',p:'Tracks proposals and guides each new client through onboarding until the client is active.',f:[['Sales',['Proposals']],['Onboarding',['Client Onboarding']]]},
+    {n:'02',name:'Accounting',p:'Runs the monthly and annual close for every client, from receiving documents to delivering financial statements.',f:[['Monthly Routine',['Monthly Close – 2026']],['Annual Routine',['Annual Close – 2026']]]},
+    {n:'03',name:'Tax',p:'Handles tax calculation, compliance filings and annual tax returns, plus notices and resolutions.',f:[['Monthly Routine',['Tax Calculation – 2026','Compliance Filings – 2026']],['Annual Routine',['Annual Tax Returns – 2026']],['Issues',['Notices and Resolutions']]]},
+    {n:'04',name:'Payroll and HR',priv:true,p:'Payroll runs, labor compliance and employee changes. Access is restricted because of sensitive data.',f:[['Monthly Routine',['Payroll – 2026','Labor Compliance – 2026']],['Employee Changes',['Hires and Terminations']]]},
+    {n:'05',name:'Entity Compliance',p:'Company formation, amendments and closure, and renewal of certificates and licenses.',f:[['Corporate Processes',['Formation, Amendments and Closure']],['Renewals',['Certificates and Licenses']]]},
+    {n:'06',name:'Client Success',p:'Centralizes client requests, document requests and fee billing, so they no longer depend on email or messaging apps.',form:true,f:[['Client Support',['Client Requests','Document Requests']],['Finance',['Fees and Billing']]]},
+    {n:'99',name:'Archive',ro:true,p:'Read-only history. One folder per area keeps previous years\' lists under their original names, for audits and client history.',f:[['Accounting',['Monthly Close – 2025']],['Tax',['Tax Calculation – 2025']],['Payroll and HR',['Payroll – 2025']],['Entity Compliance',['Formation, Amendments and Closure – 2025']]]}
+  ];
+  const sWrap=$('#la-spaces'),panel=$('#la-panel');
+  sWrap.innerHTML=spaces.map((s,i)=>`<button class="space-btn" data-i="${i}"><i>${s.n}</i>${s.name}</button>`).join('');
+  function showSpace(i){
+    const s=spaces[i];
+    sWrap.querySelectorAll('.space-btn').forEach(b=>b.classList.toggle('on',+b.dataset.i===i));
+    panel.innerHTML=`<h3>${s.n} ${s.name}${s.priv?'<span class="badge">Private</span>':''}${s.ro?'<span class="badge">Read-only</span>':''}</h3><p class="purpose">${s.p}</p>`+
+      s.f.map(([fn,ls])=>`<div class="folder"><div class="folder-name">${fn}</div>${ls.map(l=>`<div class="list">${l}</div>`).join('')}</div>`).join('')+
+      (s.form?`<div class="form-note"><b>ClickUp Forms.</b> Clients fill in a request form and each submission becomes a new task in Client Requests, with the details already in place and a response date set by automation.</div>`:'');
+  }
+  sWrap.addEventListener('click',e=>{const b=e.target.closest('.space-btn');if(b)showSpace(+b.dataset.i)});
+  showSpace(2);
+
+  /* ---------- Automations ---------- */
+  const autos=[
+    ['02 Accounting','Status changes to In Review','Post the reviewer checklist as a comment on the task','The reviewer gets the same checklist every time, so the review follows a consistent standard.'],
+    ['02 Accounting','Status changes to Waiting on Client','Set priority to High and add a follow-up comment','Blocked work stays visible at the top of the list.'],
+    ['03 Tax','Due date arrives and the task is still open','Set priority to Urgent','Tax deadlines carry penalties, so late work is flagged on the due date.'],
+    ['04 Payroll and HR','Status changes to Ready to Deliver','Post a handoff comment','Signals that payroll is final so Accounting can continue the monthly close.'],
+    ['05 Entity Compliance','Due date arrives and the task is still open','Set priority to Urgent','Expired certificates and licenses can cause problems for the client, so late renewals are flagged right away.'],
+    ['06 Client Success','A task is created','Set the due date to 2 days later and priority to Normal','Every client request, including form submissions, gets a response date.']
+  ];
+  $('#la-autos').innerHTML=autos.map(a=>`<details class="auto"><summary><span class="space-tag">${a[0]}</span><div class="when"><em>When</em>${a[1]}</div><div class="then"><em>Then</em>${a[2]}</div><span class="more"><span class="plus">Why it matters +</span><span class="less">Why it matters −</span></span></summary><div class="why">${a[3]}</div></details>`).join('');
+
+  /* ---------- Dashboards ---------- */
+  const C={todo:'#9A8F87',prog:'#5B7C9C',wait:'#D9A445',rev:'#7E5A9B',ready:'#C0694A',done:'#4F8A62'};
+  const dashes=[
+    {name:'Monthly Routine',img:['shot-09.webp','Monthly Routine dashboard in ClickUp'],intro:'Follows the recurring monthly work (Monthly Close, Tax Calculation, Compliance Filings, Payroll and Labor Compliance) in one place: open and overdue tasks, progress by status, client documents still pending, and how the work and the reviews are spread across the team.',
+     kpis:[['Open tasks',110],['Overdue',0],['Total this year',161]],
+     stack:{title:'Recurring tasks by status',parts:[['To Do',21.7,C.todo],['In Progress',13.7,C.prog],['Waiting on Client',8.7,C.wait],['In Review',9.9,C.rev],['Ready to Deliver',14.3,C.ready],['Complete',31.7,C.done]]},
+     bars:[{title:'Client documents by status',color:'#5B7C9C',rows:[['Not Solicited',2],['Solicited',8],['Partial',5],['Completed',30]]},{title:'Open recurring tasks by team member',color:'#6D2335',rows:[['Lucas W.',24],['Noah F.',18],['Chloe D.',15],['Emma L.',13],['Olivia M.',10],['Sofia R.',9],['Luiza A.',7],['Ethan B.',5]]}]},
+    {name:'Firm Overview',img:['shot-08.webp','Firm Overview dashboard in ClickUp'],intro:'Gives partners a view of the whole firm: open, overdue and completed work across all production areas, workload by status and by team member, and the tasks due this week.',
+     kpis:[['Open tasks',150],['Overdue',8],['Total tasks',225]],
+     stack:{title:'Workload by status',parts:[['To Do',24.4,C.todo],['In Progress',12.9,C.prog],['Waiting on Client',10.7,C.wait],['In Review',8.0,C.rev],['Ready to Deliver',10.7,C.ready],['Complete',33.3,C.done]]},
+     bars:[{title:'Workload by team member (all tasks)',color:'#6D2335',rows:[['Lucas W.',24],['Luiza A.',20],['Noah F.',18],['Olivia M.',15],['Chloe D.',15],['Hannah S.',14],['Emma L.',13],['Mateo G.',11],['Sofia R.',10],['Ethan B.',5]]}]}
+  ];
+  let shown=false;
+  const tabs=$('#la-dash-tabs'),dWrap=$('#la-dashes');
+  tabs.innerHTML=dashes.map((d,i)=>`<button data-i="${i}">${d.name}</button>`).join('');
+  dWrap.innerHTML=dashes.map((d,i)=>{
+    const max=b=>Math.max(...b.rows.map(r=>r[1]));
+    return `<div class="dash" data-i="${i}"><p class="dash-intro">${d.intro}</p>
+      ${d.img?`<figure class="dash-shot"><img src="${d.img[0]}" alt="${d.img[1]}"><figcaption>${d.name} dashboard in ClickUp<small>Screenshot from the demo Workspace</small></figcaption></figure>`:''}</div>`;
+  }).join('');
+  function countUp(el){
+    const end=+el.dataset.count,t0=performance.now();
+    const step=t=>{const k=Math.min((t-t0)/700,1);el.textContent=Math.round(end*k);if(k<1)requestAnimationFrame(step)};
+    requestAnimationFrame(step);
+  }
+  function showDash(i){
+    tabs.querySelectorAll('button').forEach(b=>b.classList.toggle('on',+b.dataset.i===i));
+    dWrap.querySelectorAll('.dash').forEach(d=>{
+      const on=+d.dataset.i===i;d.classList.toggle('on',on);
+      d.querySelectorAll('.bar-fill').forEach(f=>f.style.width=on?f.dataset.w+'%':'0');
+      d.querySelectorAll('.stack div').forEach(s=>s.style.flex=on?s.dataset.flex:0);
+      if(on)d.querySelectorAll('[data-count]').forEach(countUp);
+    });
+  }
+  tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(b){shown=true;showDash(+b.dataset.i)}});
+  // animate the first dashboard when it scrolls into view
+  new IntersectionObserver((ents,obs)=>{if(ents[0].isIntersecting&&!shown){shown=true;showDash(0);obs.disconnect()}},{threshold:.25}).observe(dWrap);
+  tabs.querySelector('button').classList.add('on');dWrap.querySelector('.dash').classList.add('on');
+
+  /* ---------- Gallery: placeholders + lightbox ---------- */
+  const lb=$('#la-lightbox'),lbImg=lb.querySelector('img'),lbCap=lb.querySelector('.lb-cap');
+  const galleryFigs=[...root.querySelectorAll('#la-gallery figure')];
+  let seq=[],pos=0;
+  function openLB(list,i){seq=list;pos=i;showLB();lb.classList.add('on')}
+  function showLB(){const im=seq[pos].querySelector('img');if(!im)return;lbImg.src=im.src;lbImg.alt=im.alt;
+    lbCap.textContent=seq.length>1?`${pos+1} / ${seq.length} · ${im.alt}`:im.alt;
+    lb.querySelectorAll('.lb-nav').forEach(b=>b.style.display=seq.length>1?'':'none')}
+  function move(d){const n=seq.length;for(let k=0;k<n;k++){pos=(pos+d+n)%n;if(seq[pos].querySelector('img'))break}showLB()}
+  root.querySelectorAll('#la-gallery figure, #la-dashes figure, .la-shot').forEach(fig=>{
+    const img=fig.querySelector('img');
+    const ph=()=>{const d=document.createElement('div');d.className='ph';d.textContent='Screenshot: '+img.alt;img.replaceWith(d);fig.style.cursor='default'};
+    if(img.complete&&!img.naturalWidth)ph();else img.addEventListener('error',ph);
+    fig.addEventListener('click',()=>{if(!fig.querySelector('img'))return;const gi=galleryFigs.indexOf(fig);gi>=0?openLB(galleryFigs,gi):openLB([fig],0)});
+  });
+  lb.querySelector('.lb-prev').addEventListener('click',e=>{e.stopPropagation();move(-1)});
+  lb.querySelector('.lb-next').addEventListener('click',e=>{e.stopPropagation();move(1)});
+  lb.addEventListener('click',e=>{if(e.target!==lbImg)lb.classList.remove('on')});
+  document.addEventListener('keydown',e=>{if(!lb.classList.contains('on'))return;
+    if(e.key==='Escape')lb.classList.remove('on');if(e.key==='ArrowRight')move(1);if(e.key==='ArrowLeft')move(-1)});
+})();
+</script>
+<script>
+/* when shown inside the site's case-study pop-up, "Let's talk" closes the pop-up and goes to the contact form */
+document.addEventListener('click',function(e){var a=e.target.closest('a[href="#contact"]');if(a&&window.parent!==window){e.preventDefault();window.parent.postMessage('la-contact','*')}});
+</script>
+</body>
+</html>
