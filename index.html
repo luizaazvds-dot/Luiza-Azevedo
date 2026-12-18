@@ -80,21 +80,21 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,t
 
 <style>
 .hero{position:relative;overflow:clip;background:var(--leite);border-bottom:1px solid var(--rule)}
-.hgrid{--h:min(calc(100svh - 76px),860px);position:relative;display:grid;grid-template-columns:minmax(0,1fr) min(34vw,470px) minmax(0,1fr);grid-template-rows:minmax(0,1fr) minmax(0,1fr);column-gap:clamp(24px,3.4vw,56px);min-height:var(--h)}
-.mega{grid-column:3;grid-row:1;align-self:start;position:relative;z-index:3;margin:0;padding-top:clamp(28px,6vh,72px);font:400 clamp(56px,6.4vw,104px)/.86 var(--serif);letter-spacing:-.035em;color:var(--esp);white-space:nowrap}
+.hgrid{--h:min(calc(100svh - 76px),860px);position:relative;display:grid;grid-template-columns:minmax(0,1fr) min(32vw,450px) minmax(0,1fr);grid-template-rows:minmax(0,1fr) minmax(0,1fr);column-gap:clamp(18px,2.4vw,40px);min-height:var(--h)}
+.mega{grid-column:1/3;grid-row:1;align-self:start;justify-self:start;position:relative;z-index:3;margin:0;padding-top:clamp(36px,9vh,96px);font:400 clamp(62px,8.2vw,136px)/.84 var(--serif);letter-spacing:-.035em;color:var(--esp);white-space:nowrap}
 .mega .l1,.mega .l2{display:block}
-.mega .l2{color:var(--bordo);padding-left:.45em}
+.mega .l2{color:var(--bordo);padding-left:.95em}
 .mega .w{display:inline-block;opacity:0;transform:translateY(.25em);animation:rise 1s cubic-bezier(.2,.7,.2,1) forwards}
 @keyframes rise{to{opacity:1;transform:none}}
-.cut{grid-column:2;grid-row:1/3;align-self:end;justify-self:center;height:calc(var(--h) - clamp(16px,3vh,32px));margin:0;z-index:2;display:flex;align-items:flex-end;justify-content:center}
+.cut{grid-column:2;grid-row:1/3;align-self:end;justify-self:center;height:calc(var(--h) - clamp(16px,3vh,32px));margin:0;z-index:2;display:flex;align-items:flex-end;justify-content:center;transform:translateX(2vw)}
 .cut img{height:100%;width:auto;max-width:none;opacity:0;transform:translateY(40px);animation:up 1.3s .25s cubic-bezier(.2,.7,.2,1) forwards}
 @keyframes up{to{opacity:1;transform:none}}
-.hleft{grid-column:1;grid-row:1/3;align-self:center;position:relative;z-index:3;display:grid;gap:28px;justify-items:start}
-.hleft .mid{font:400 clamp(26px,2.5vw,38px)/1.18 var(--serif);color:var(--esp);max-width:15ch}
+.hleft{grid-column:3;grid-row:1/3;align-self:center;position:relative;z-index:3;display:grid;gap:28px;justify-items:start;margin-top:clamp(40px,14vh,140px);padding-left:1vw}
+.hleft .mid{font:400 clamp(26px,2.4vw,36px)/1.18 var(--serif);color:var(--esp);max-width:15ch}
 .hleft .ctas{display:flex;gap:12px;flex-wrap:wrap}
-.hsmall{grid-column:3;grid-row:2;align-self:end;position:relative;z-index:3;margin:0 0 clamp(32px,6vh,64px);color:var(--muted);font-size:14.5px;line-height:1.65;max-width:30ch;padding-top:14px;border-top:1px solid var(--rule)}
-@media(max-width:1100px){.hleft .ctas{flex-direction:column;align-items:stretch}}
-@media(max-width:900px){.hgrid{grid-template-columns:minmax(0,1fr);grid-template-rows:none;min-height:0;column-gap:0}.mega{grid-column:1;grid-row:auto;padding-top:24px;font-size:clamp(60px,17vw,110px)}.mega .l2{padding-left:.9em}.cut{grid-column:1;grid-row:auto;height:auto;width:min(86%,400px);margin-top:-20px}.cut img{width:100%;height:auto}.hleft{grid-column:1;grid-row:auto;padding-top:28px;gap:22px}.hleft .mid{max-width:none}.hleft .ctas{flex-direction:row}.hsmall{grid-column:1;grid-row:auto;max-width:none;margin:22px 0 48px}}
+.hsmall{grid-column:1;grid-row:2;align-self:end;justify-self:start;position:relative;z-index:3;margin:0 0 clamp(36px,8vh,80px);color:var(--muted);font-size:14.5px;line-height:1.65;max-width:31ch;padding-top:14px;border-top:1px solid var(--rule)}
+@media(max-width:1180px){.hleft .ctas{flex-direction:column;align-items:stretch}}
+@media(max-width:900px){.hgrid{grid-template-columns:minmax(0,1fr);grid-template-rows:none;min-height:0;column-gap:0}.mega{grid-column:1;grid-row:auto;padding-top:24px;font-size:clamp(60px,17vw,110px)}.mega .l2{padding-left:.9em}.cut{grid-column:1;grid-row:auto;height:auto;width:min(86%,400px);margin-top:-20px;transform:none}.cut img{width:100%;height:auto}.hleft{grid-column:1;grid-row:auto;padding:28px 0 0;margin:0;gap:22px}.hleft .mid{max-width:none}.hleft .ctas{flex-direction:row}.hsmall{grid-column:1;grid-row:auto;max-width:none;margin:22px 0 48px}}
 </style>
 <section class="hero" id="home">
 <div class="wrap hgrid">
