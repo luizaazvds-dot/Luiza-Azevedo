@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Luiza Azevedo · ClickUp Specialist</title>
-<meta name="claude:search" content="Minimal, editorial portfolio site for a ClickUp specialist in processes and operations, in English. Single page with a slim menu, featured portrait, about, approach, case studies carousel, clickable services list with details alongside, horizontally scrolling process and contact form. Cream background, fine rules, square corners, terracotta, burgundy and espresso tones.">
+<meta name="claude:search" content="Minimal, editorial portfolio site for a ClickUp specialist in processes and operations, in English. Single page with a slim menu, featured portrait, about, case studies, clickable services list with details alongside, horizontally scrolling process and contact form. Cream background, fine rules, square corners, terracotta, burgundy and espresso tones.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
@@ -146,43 +146,6 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,t
 </div>
 </section>
 
-<style>
-.appr{background:var(--sand)}
-.appr .top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,7vw,120px);align-items:end}
-.appr::before{content:"";position:absolute;right:0;top:0;width:min(30vw,380px);height:clamp(110px,13vw,190px);background:rgba(158,192,214,.28);pointer-events:none}
-.appr .wrap{position:relative}
-.appr .pull{margin-top:18px;padding-left:18px;border-left:3px solid var(--porc);font:italic 400 22px/1.3 var(--serif);color:var(--bordo)}
-.bens{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:clamp(48px,6vw,80px);border-top:1px solid var(--rule)}
-.ben{padding:32px clamp(18px,2.4vw,36px) 40px 0;border-bottom:1px solid var(--rule);display:grid;gap:10px;align-content:start;transition:background .4s}
-.ben:not(:nth-child(3n+1)){padding-left:clamp(18px,2.4vw,36px);border-left:1px solid var(--rule)}
-.ben .n{display:flex;align-items:center;gap:12px;font:500 12px var(--sans);letter-spacing:.18em;color:var(--terra)}
-.ben .n::before{content:"";width:22px;height:3px;background:var(--mel);transition:width .4s}
-.ben:hover .n::before{width:40px}
-.ben h3{font-size:26px}
-.ben p{color:var(--muted);font-size:16px}
-.ben:hover{background:rgba(158,192,214,.2)}
-@media(max-width:900px){.appr .top{grid-template-columns:minmax(0,1fr)}.bens{grid-template-columns:repeat(2,minmax(0,1fr))}.ben:nth-child(n){padding-left:0;border-left:0}.ben:nth-child(2n){padding-left:24px;border-left:1px solid var(--rule)}}
-@media(max-width:560px){.bens{grid-template-columns:minmax(0,1fr)}.ben:nth-child(n){padding-left:0;border-left:0}}
-</style>
-<section class="sec appr" aria-labelledby="ab-t">
-<div class="wrap">
-<p class="label rv">My approach</p>
-<div class="top">
-<h2 id="ab-t" class="rv">A better way to organise work.</h2>
-<div class="rv">
-<p>As a company grows, tasks get scattered and communication loses its flow. I turn scattered workflows into structured, connected and functional systems that reflect the way your business actually works.</p>
-<p class="pull">A good system supports the work. It doesn’t become one more thing to manage.</p>
-<details class="more" style="margin-top:12px"><summary>Read more</summary><div class="full">
-<p>Running a business means coordinating people, decisions, deadlines and countless activities that need to work together.</p>
-<p>As the company grows, this becomes more complex: tasks get scattered, communication loses its flow and processes don’t always keep up with the team’s needs. As a result, time spent on organising starts eating into the time that should go into doing the work.</p>
-<p>That’s where I come in. I help businesses turn scattered workflows into structured, connected and functional systems. Through ClickUp implementation, process optimisation, automations and documentation, I build solutions that reflect how each business works, instead of generic structures that teams have to adapt to.</p>
-<p>The result isn’t simply a more organised workspace. It’s a more intentional way of working, where people, processes and information are better connected.</p>
-</div></details>
-</div>
-</div>
-<div class="bens" id="bens"></div>
-</div>
-</section>
 
 <style>
 .cases .head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,6vw,96px);align-items:end;margin-bottom:clamp(40px,5vw,64px)}
@@ -480,15 +443,6 @@ if (!reduce) {
   wrapWords(h1);
 }
 
-const BENS = [
-  ['More clarity', 'Everyone knows what to do, who is responsible and what the next step is.'],
-  ['Less friction', 'Fewer unnecessary steps, duplicate tasks and repetitive manual work.'],
-  ['Better collaboration', 'Communication, information and decisions linked to the right activities.'],
-  ['More consistency', 'Clear processes and standards, without making day-to-day work rigid.'],
-  ['More visibility', 'Progress, priorities and performance visible to the people who need them.'],
-  ['Room to grow', 'An operational foundation that evolves with your business.']
-];
-$('#bens').innerHTML = BENS.map((b, i) => '<div class="ben rv" style="transition-delay:' + ((i % 3) * 0.08) + 's"><span class="n">' + pad(i + 1) + '</span><h3>' + esc(b[0]) + '</h3><p>' + esc(b[1]) + '</p></div>').join('');
 
 /* services */
 const SVC = [
