@@ -81,7 +81,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,t
 <style>
 .hero{position:relative;overflow:clip;background:var(--leite);border-bottom:1px solid var(--rule)}
 .hgrid{--h:min(calc(100svh - 76px),880px);--pw:min(15vw,230px);position:relative;min-height:var(--h)}
-.mega{position:absolute;z-index:1;left:0;right:0;top:clamp(8px,3vh,32px);margin:0;text-align:center;font:400 clamp(96px,14.2vw,228px)/.8 var(--serif);letter-spacing:-.045em;color:var(--esp);white-space:nowrap;pointer-events:none}
+.mega{position:absolute;z-index:1;left:0;right:0;top:clamp(8px,3vh,32px);margin:0;text-align:center;font:400 clamp(86px,12.6vw,202px)/.8 var(--serif);letter-spacing:-.045em;color:var(--esp);white-space:nowrap;pointer-events:none}
 .mega .l1,.mega .l2{display:block}
 .mega .l1{transform:translateX(-17%)}
 .mega .l2{color:var(--bordo);font-style:italic;transform:translateX(23%)}
@@ -90,14 +90,14 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,t
 .cut{position:absolute;z-index:2;left:50%;bottom:0;height:86%;margin:0;transform:translateX(-50%);display:flex;align-items:flex-end}
 .cut img{height:100%;width:auto;max-width:none;opacity:0;transform:translateY(40px);animation:up 1.3s .25s cubic-bezier(.2,.7,.2,1) forwards}
 @keyframes up{to{opacity:1;transform:none}}
-.hleft{position:absolute;z-index:3;left:calc(50% + var(--pw) - 1vw);top:54%;display:grid;gap:24px;justify-items:start;max-width:min(30vw,380px)}
+.hleft{position:absolute;z-index:3;left:calc(50% + var(--h) * .2414 + clamp(24px,3vw,48px));top:54%;display:grid;gap:24px;justify-items:start;max-width:min(calc(50% - var(--h) * .2414 - clamp(24px,3vw,48px) - max(5vw,20px)),380px)}
 .hleft .mid{font:400 clamp(24px,2.3vw,34px)/1.2 var(--serif);color:var(--esp)}
 .hleft .mid em{color:var(--terra)}
 .hleft .ctas{display:flex;gap:10px;flex-wrap:wrap}
 .hleft .btn{min-height:46px;padding:0 20px}
-.hsmall{position:absolute;z-index:3;right:calc(50% + var(--pw) + 1vw);bottom:clamp(40px,10vh,96px);margin:0;max-width:min(26vw,320px);text-align:right;color:var(--muted);font-size:14.5px;line-height:1.65}
+.hsmall{position:absolute;z-index:3;right:calc(50% + var(--h) * .2414 + clamp(24px,3vw,48px));bottom:clamp(40px,10vh,96px);margin:0;max-width:min(26vw,320px);text-align:right;color:var(--muted);font-size:14.5px;line-height:1.65}
 .hsmall::before{content:"";display:block;width:40px;height:2px;background:var(--mel);margin:0 0 14px auto}
-@media(max-width:1100px){.hgrid{--pw:min(17vw,200px)}.hleft{top:58%}.hleft .ctas{flex-direction:column;align-items:stretch}}
+@media(max-width:1100px){.hleft{top:58%}.hleft .ctas{flex-direction:column;align-items:stretch}}
 @media(max-width:900px){.hgrid{min-height:0;display:grid;padding-top:20px}.mega{position:relative;top:auto;font-size:clamp(76px,22vw,140px)}.mega .l1{transform:translateX(-8%)}.mega .l2{transform:translateX(10%)}.cut{position:relative;left:auto;transform:none;height:auto;width:min(86%,400px);justify-self:center;margin-top:-.55em}.cut img{width:100%;height:auto}.hleft,.hsmall{position:relative;left:auto;right:auto;top:auto;bottom:auto;max-width:none}.hleft{padding-top:28px;gap:20px}.hsmall{text-align:left;margin:26px 0 48px}.hsmall::before{margin:0 0 12px}}
 </style>
 <section class="hero" id="home">
