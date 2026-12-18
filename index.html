@@ -165,7 +165,12 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,t
 </section>
 
 <style>
-.cases .head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,6vw,96px);align-items:end;margin-bottom:clamp(40px,5vw,64px)}
+.cases .sec-t{display:inline-flex;align-items:center;gap:14px;margin:0 0 22px;font:700 clamp(16px,1.4vw,19px)/1.2 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--terra)}
+.cases .sec-t::before{content:"";width:40px;height:3px;border-radius:2px;background:currentColor}
+.cases h2{font-size:clamp(38px,4.6vw,60px);line-height:1.05}
+.cases .head .lead{font-size:clamp(18px,1.6vw,20px)!important}
+.sec.cases{padding:clamp(72px,10vw,140px) 0;border-top:1px solid var(--rule)}
+.cases .head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,6vw,88px);align-items:end;margin-bottom:40px}
 .cases .head .lead{color:var(--muted);max-width:44ch}
 .clist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,2.4vw,32px)}
 .ccard{--bg:var(--leite);--ink:var(--esp);--acc:var(--terra);position:relative;isolation:isolate;overflow:hidden;display:grid;gap:14px;align-content:start;padding:clamp(22px,2.6vw,34px);background:var(--bg);color:var(--ink);border:1px solid var(--rule);transition:transform .5s cubic-bezier(.2,.7,.2,1),box-shadow .5s}
@@ -242,9 +247,8 @@ html.lock{overflow:hidden}
 </style>
 <section class="sec cases" id="cases" aria-labelledby="cases-t">
 <div class="wrap">
-<p class="label rv">Case Studies</p>
 <div class="head">
-<h2 id="cases-t" class="rv">The right structure, a lighter routine.</h2>
+<div class="rv"><p class="sec-t">Case Studies</p><h2 id="cases-t">The right structure, a lighter routine.</h2></div>
 <p class="lead rv">Two ClickUp projects built in live Workspaces: one set up from scratch, one cleaned up and optimised. Open each case to scroll through the full study.</p>
 </div>
 <div class="clist">
