@@ -300,6 +300,48 @@ html.lock{overflow:hidden}
 
 
 <style>
+.me{padding:clamp(72px,10vw,140px) 0;border-top:1px solid var(--rule)}
+.me .sec-t{display:inline-flex;align-items:center;gap:14px;margin:0 0 22px;font:700 clamp(16px,1.4vw,19px)/1.2 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--terra)}
+.me .sec-t::before{content:"";width:40px;height:3px;border-radius:2px;background:currentColor}
+.me h2{font-size:clamp(38px,4.6vw,60px);line-height:1.05;margin-bottom:clamp(28px,3vw,40px)}
+.me .grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(32px,6vw,96px);align-items:start}
+.me .txt{display:grid;gap:18px;color:#5B4A40;font-size:16.5px;line-height:1.75;max-width:60ch}
+.me .txt .pause{font:italic 400 clamp(22px,2vw,28px)/1.3 var(--serif);color:var(--bordo);padding:6px 0 6px 18px;border-left:2px solid var(--mel)}
+.me .txt .close{color:var(--esp);font-size:17.5px}
+.me .txt .close em{font-style:normal;color:var(--terra);font-weight:500}
+.pics{position:sticky;top:110px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.pics figure{margin:0;overflow:hidden;background:var(--sand)}
+.pics img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.pics figure:hover img{transform:scale(1.04)}
+.pics .p1{grid-column:1/3;aspect-ratio:16/10}
+.pics .p1 img{object-position:40% 40%}
+.pics .p2{aspect-ratio:3/4.4}
+.pics .p3{aspect-ratio:3/4.4;margin-top:clamp(28px,4vw,56px)}
+.pics .p3 img{object-position:30% 40%}
+@media(max-width:900px){.me .grid{grid-template-columns:minmax(0,1fr)}.pics{position:relative;top:auto;order:-1}}
+</style>
+<section class="me" id="me" aria-labelledby="me-t">
+<div class="wrap">
+<div class="rv"><p class="sec-t">About me</p><h2 id="me-t">A little more about me.</h2></div>
+<div class="grid">
+<div class="txt rv">
+<p>My experience with projects across different sectors helped me understand how complex it is to turn ideas into reality, and how much planning, organisation and coordination matter at every stage. It also sparked my interest in the relationship between organisation and creativity, and in how well-structured processes give people more freedom to focus on what they do best.</p>
+<p class="pause">That was when I decided to take a break and explore new possibilities.</p>
+<p>Moving to a new country opened the door to new experiences, different cultures and a broader perspective on ways of living and working. It also introduced me to the possibilities of remote work and encouraged me to rethink the professional path I wanted to build.</p>
+<p>I have always loved exploring new places and cultures. I enjoy travelling, discovering other forms of expression, exploring art and finding new natural landscapes. The trips that combine culture and nature are the ones that recharge me the most.</p>
+<p>I believe in a balanced life, one that brings together work done well and room to explore new possibilities. It has shown me how much good planning and organisation can do, and not only at work.</p>
+<p class="close">In my work with processes and digital operations, I combine an analytical eye with the understanding that <em>efficiency doesn’t simply mean doing more in less time</em>, but creating the conditions for work that is smoother, more collaborative and more sustainable.</p>
+</div>
+<div class="pics rv">
+<figure class="p1"><img src="assets/luiza-mountains.webp" alt="Luiza smiling on a mountain trail, with green valleys behind her" width="1400" height="788" loading="lazy"></figure>
+<figure class="p2"><img src="assets/luiza-coast.webp" alt="Luiza sitting on a rocky cliff above a turquoise bay" width="864" height="1439" loading="lazy"></figure>
+<figure class="p3"><img src="assets/luiza-sunset.webp" alt="Luiza looking out at the sea at sunset" width="900" height="1600" loading="lazy"></figure>
+</div>
+</div>
+</div>
+</section>
+
+<style>
 .proc{--mono:'IBM Plex Mono',ui-monospace,monospace;padding:clamp(72px,10vw,140px) 0}
 #process .sec-t{display:inline-flex;align-items:center;gap:14px;margin:0 0 22px;font:700 clamp(16px,1.4vw,19px)/1.2 var(--sans);letter-spacing:.08em;text-transform:uppercase}
 #process .sec-t::before{content:"";width:40px;height:3px;border-radius:2px;background:currentColor}
