@@ -69,8 +69,8 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,t
 <div class="wrap">
 <nav class="links" aria-label="Main menu">
 <a class="nl" href="#home">Home</a>
-<a class="nl" href="#cases">Case Studies</a>
 <a class="nl" href="#services">Services</a>
+<a class="nl" href="#cases">Case Studies</a>
 <a class="nl" href="#contact">Contact</a>
 </nav>
 <a class="logo" href="#home">Luiza Azevedo</a>
@@ -113,39 +113,62 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,t
 </section>
 
 <style>
-.about .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(36px,7vw,120px)}
-.about h2 em{color:var(--terra)}
-.about .quote{margin-top:44px;padding-top:28px;border-top:1px solid var(--rule);font:italic 400 clamp(22px,2vw,28px)/1.3 var(--serif);color:var(--bordo);max-width:26ch}
-.about .txt{display:grid;gap:20px;align-content:start;padding-left:clamp(0px,3vw,48px);border-left:1px solid var(--rule)}
-@media(max-width:900px){.about .grid{grid-template-columns:minmax(0,1fr)}.about .txt{padding-left:0;border-left:0}}
+.intro{padding:clamp(80px,10vw,140px) 0 clamp(64px,8vw,110px)}
+.intro .inner{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3fr);gap:clamp(24px,5vw,80px);align-items:start}
+.intro .mark{display:flex;align-items:center;gap:14px;padding-top:.7em;font:600 13px/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--terra)}
+.intro .mark::before{content:"";width:40px;height:2px;background:var(--mel)}
+.intro p.t1{font:400 clamp(26px,2.6vw,38px)/1.28 var(--serif);color:var(--esp);max-width:30ch}
+.intro p.t2{margin-top:clamp(20px,2.4vw,32px);font:italic 400 clamp(26px,2.6vw,38px)/1.28 var(--serif);color:var(--bordo);max-width:30ch;padding-left:clamp(0px,6vw,96px)}
+@media(max-width:900px){.intro .inner{grid-template-columns:minmax(0,1fr)}.intro .mark{padding-top:0}.intro p.t2{padding-left:0}}
 </style>
-<section class="sec about" id="about" aria-labelledby="about-t">
-<div class="wrap">
-<p class="label rv">About me and my journey</p>
-<div class="grid">
-<div class="rv"><h2 id="about-t">From designing spaces to designing <em>better ways of working.</em></h2>
-<p class="quote">My approach is analytical, but never disconnected from the human side of work.</p></div>
-<div class="txt rv">
-<p>My career began in Architecture, where I learned that turning an idea into something concrete takes planning, coordination and attention to every stage.</p>
-<p>Over time, I became interested in the processes themselves: structuring stages, making collaboration between teams easier and helping information flow better.</p>
-<p>Moving to a new country opened the door to new cultures, to remote work and to rethinking my path. Today I bring that perspective to process organisation and digital operations.</p>
-<details class="more"><summary>Read the full story</summary><div class="full">
-<p>My professional journey began in Architecture.</p>
-<p>Working on projects across different sectors showed me how complex it is to turn an idea into something concrete. Every project requires planning, organisation, coordination and attention to the different stages that make it possible.</p>
-<p>Along the way, I grew interested in how processes are organised and how to make them more efficient: structuring stages, making collaboration between teams easier and improving the flow of information.</p>
-<p>I developed a particular interest in the relationship between organisation and creativity, and in how a well-structured process can give people more freedom to focus on what they do best.</p>
-<p>That was when I decided to take a break and explore new possibilities.</p>
-<p>Moving to a new country opened the door to new experiences, different cultures and a broader perspective on ways of living and working. It also introduced me to the possibilities of remote work and encouraged me to rethink the professional path I wanted to build.</p>
-<p>Today, I channel my interest in organisation and processes into structuring ClickUp workspaces and digital operations, working to understand the needs of each business and to build solutions that make sense for its teams. I believe good results depend not only on well-defined processes, but also on collaboration, clear communication and attention to the people involved.</p>
-<p>My approach is analytical, but never disconnected from the human side of work.</p>
-<p>Because behind every workflow there are people. And the best systems are the ones that help them work better together.</p>
-<p>Every business has its own pace, challenges and way of working. My role is to understand that reality and help turn it into a more organised, efficient and sustainable operation.</p>
-</div></details>
-</div>
+<section class="intro" id="about" aria-label="About">
+<div class="wrap inner">
+<p class="mark rv">About</p>
+<div>
+<p class="t1 rv">My experience with projects across different sectors taught me how complex it is to turn an idea into something concrete.</p>
+<p class="t2 rv">Today, I work to make your company’s project operations smoother, more structured and more efficient.</p>
 </div>
 </div>
 </section>
 
+
+<style>
+#services{--porc2:#D7E6EF;--line:#E6DCCB;--muted:#65524A;--mono:'IBM Plex Mono',ui-monospace,monospace;padding:clamp(72px,10vw,140px) 0;border-top:1px solid var(--rule)}
+#services .sec-t{display:inline-flex;align-items:center;gap:14px;margin:0 0 22px;font:700 clamp(16px,1.4vw,19px)/1.2 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--terra)}
+#services .sec-t::before{content:"";width:40px;height:3px;border-radius:2px;background:currentColor}
+#services .lead{font-size:clamp(18px,1.6vw,20px);color:var(--muted);max-width:60ch}
+#services h2{font-family:var(--serif);font-weight:400;line-height:1.05;letter-spacing:-.01em}
+#services .top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,6vw,88px);align-items:end;margin-bottom:40px}
+#services h2{font-size:clamp(38px,4.6vw,60px)}
+#services .v1tabs{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:28px}
+#services .v1tab{min-height:48px;padding:0 20px;border-radius:999px;border:1.5px solid #D8CBB8;background:transparent;color:var(--esp);font:600 15px var(--sans);cursor:pointer;transition:background .3s,color .3s,border-color .3s}
+#services .v1tab:hover{border-color:var(--terra)}
+#services .v1tab{display:inline-flex;align-items:center;gap:10px}
+#services .v1tab .tn{font:500 13px var(--mono);color:var(--terra);transition:color .3s}
+#services .v1tab[aria-selected=true] .tn{color:var(--mel)}
+#services .pick{font-weight:600;font-size:17px;margin:0 0 14px;color:var(--esp)}
+#services .svn{font:500 13px var(--mono);letter-spacing:.06em;color:var(--terra);margin-bottom:10px}
+#services .v1tab[aria-selected=true]{background:var(--esp);border-color:var(--esp);color:var(--leite)}
+#services .v1panel{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,4vw,56px);background:#fff;border-radius:20px;padding:clamp(26px,4vw,52px);box-shadow:0 1px 0 var(--line);animation:drop .5s ease}
+#services .v1panel h3{font-size:clamp(32px,3.6vw,48px)}
+#services .v1panel .v1tl{font:italic 400 24px/1.25 var(--serif);color:var(--bordo);margin:10px 0 18px}
+#services .v1panel .v1side{background:var(--porc2);border-radius:14px;padding:26px;display:grid;gap:14px;align-content:start}
+#services .v1panel .v1side h4{margin:0;font:500 13px var(--mono);letter-spacing:.06em;color:var(--esp)}
+#services .v1prob{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+#services .v1prob li{display:flex;gap:12px;font-size:16px;line-height:1.45}
+#services .v1prob li::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--terra);margin-top:8px}
+@media(max-width:860px){#services .top,#services .v1panel{grid-template-columns:minmax(0,1fr)}}
+</style><section class="band svc" id="services" aria-labelledby="svc-t">
+<div class="wrap">
+<div class="top">
+<div class="rv"><p class="sec-t">Services</p><h2 id="svc-t">Systems and processes built around the way your business works.</h2></div>
+<p class="lead rv">Every business is different. That’s why I start by understanding your context, challenges and goals, whether we’re building a workspace from scratch, reorganising what already exists or automating day-to-day work.</p>
+</div>
+<p class="pick rv">5 services I offer · click each one to see the details</p>
+<div class="v1tabs rv" role="tablist" aria-label="Services I offer" id="tabs"></div>
+<div id="panel" role="tabpanel" aria-live="polite"></div>
+</div>
+</section>
 
 <style>
 .cases .head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,6vw,96px);align-items:end;margin-bottom:clamp(40px,5vw,64px)}
@@ -275,43 +298,6 @@ html.lock{overflow:hidden}
 </div>
 </div>
 
-<style>
-#services{--porc2:#D7E6EF;--line:#E6DCCB;--muted:#65524A;--mono:'IBM Plex Mono',ui-monospace,monospace;padding:clamp(72px,10vw,140px) 0;border-top:1px solid var(--rule)}
-#services .sec-t{display:inline-flex;align-items:center;gap:14px;margin:0 0 22px;font:700 clamp(16px,1.4vw,19px)/1.2 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--terra)}
-#services .sec-t::before{content:"";width:40px;height:3px;border-radius:2px;background:currentColor}
-#services .lead{font-size:clamp(18px,1.6vw,20px);color:var(--muted);max-width:60ch}
-#services h2{font-family:var(--serif);font-weight:400;line-height:1.05;letter-spacing:-.01em}
-#services .top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,6vw,88px);align-items:end;margin-bottom:40px}
-#services h2{font-size:clamp(38px,4.6vw,60px)}
-#services .v1tabs{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:28px}
-#services .v1tab{min-height:48px;padding:0 20px;border-radius:999px;border:1.5px solid #D8CBB8;background:transparent;color:var(--esp);font:600 15px var(--sans);cursor:pointer;transition:background .3s,color .3s,border-color .3s}
-#services .v1tab:hover{border-color:var(--terra)}
-#services .v1tab{display:inline-flex;align-items:center;gap:10px}
-#services .v1tab .tn{font:500 13px var(--mono);color:var(--terra);transition:color .3s}
-#services .v1tab[aria-selected=true] .tn{color:var(--mel)}
-#services .pick{font-weight:600;font-size:17px;margin:0 0 14px;color:var(--esp)}
-#services .svn{font:500 13px var(--mono);letter-spacing:.06em;color:var(--terra);margin-bottom:10px}
-#services .v1tab[aria-selected=true]{background:var(--esp);border-color:var(--esp);color:var(--leite)}
-#services .v1panel{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,4vw,56px);background:#fff;border-radius:20px;padding:clamp(26px,4vw,52px);box-shadow:0 1px 0 var(--line);animation:drop .5s ease}
-#services .v1panel h3{font-size:clamp(32px,3.6vw,48px)}
-#services .v1panel .v1tl{font:italic 400 24px/1.25 var(--serif);color:var(--bordo);margin:10px 0 18px}
-#services .v1panel .v1side{background:var(--porc2);border-radius:14px;padding:26px;display:grid;gap:14px;align-content:start}
-#services .v1panel .v1side h4{margin:0;font:500 13px var(--mono);letter-spacing:.06em;color:var(--esp)}
-#services .v1prob{list-style:none;margin:0;padding:0;display:grid;gap:10px}
-#services .v1prob li{display:flex;gap:12px;font-size:16px;line-height:1.45}
-#services .v1prob li::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--terra);margin-top:8px}
-@media(max-width:860px){#services .top,#services .v1panel{grid-template-columns:minmax(0,1fr)}}
-</style><section class="band svc" id="services" aria-labelledby="svc-t">
-<div class="wrap">
-<div class="top">
-<div class="rv"><p class="sec-t">Services</p><h2 id="svc-t">Systems and processes built around the way your business works.</h2></div>
-<p class="lead rv">Every business is different. That’s why I start by understanding your context, challenges and goals, whether we’re building a workspace from scratch, reorganising what already exists or automating day-to-day work.</p>
-</div>
-<p class="pick rv">5 services I offer · click each one to see the details</p>
-<div class="v1tabs rv" role="tablist" aria-label="Services I offer" id="tabs"></div>
-<div id="panel" role="tabpanel" aria-live="polite"></div>
-</div>
-</section>
 
 <style>
 .proc{--mono:'IBM Plex Mono',ui-monospace,monospace;padding:clamp(72px,10vw,140px) 0}
@@ -558,7 +544,7 @@ const onPin = () => {
 stepsEl.addEventListener('scroll', onPin, { passive: true });
 
 const bar = $('#bar'), nav = $('#nav'), up = $('#up'), links = [...document.querySelectorAll('.nl')];
-const secs = ['home', 'cases', 'services', 'contact'].map(id => document.getElementById(id));
+const secs = ['home', 'services', 'cases', 'contact'].map(id => document.getElementById(id));
 let ticking = false;
 const onScroll = () => {
   ticking = false;
